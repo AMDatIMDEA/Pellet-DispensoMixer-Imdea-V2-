@@ -100,13 +100,19 @@ To upload the firmware:
 
 1. Connect the ST-LINK/V2 to the computer.
 2. Connect the ST-LINK/V2 to the SWD connector of the Octopus Pro V1.1.
-3. Power the Octopus Pro board using USB-C or the external power supply.
+3. Power the Octopus Pro board using USB-C AND the external power supply.
 4. Open the firmware project in Arduino IDE.
-5. Select the correct STM32 board configuration.
-6. Select the upload method: St Link v2
+5. Select the correct STM32 board configuration in Tools:
+        Board: Generic STM32H7 series
+        Board part number: Generic H723ZETx
+        USB support: CDC (generic Serial supersede U(S)ART)
+        USB speed: Full speed (not High speed — Octopus Pro v1.1 has no PHY for USB_OTG_HS)
+        U(S)ART support: Enabled (generic Serial)               
 
 
 After the upload is complete, the board should restart and run the uploaded firmware.
+
+NOTE: ST-LINK is flash-only, and serial communication (sending commands, reading responses) happens through the USB-C port, which will enumerate as /dev/ttyACM0 (Linux) once firmware is running correctly with CDC enabled.
 
 ---
 
@@ -171,6 +177,16 @@ Check that:
 * All required libraries are installed.
 * The firmware files are in the correct folder.
 * The selected board matches the STM32 microcontroller used by the Octopus Pro V1.1.
+
+### USB-C does not enumerate / no /dev/ttyACM0 appears
+* Check USB speed is set to Full speed, not High speed
+* Verify USE_PWR_LDO_SUPPLY is defined
+* Confirm CDC is selected in USB support.
+
+### Enable pin stays HIGH regardless of code
+* Check for PF14 vs PF_14 style pin naming 
+* STM32duino pin macros can silently resolve incorrectly if underscores are missing/misplaced. 
+* Always verify with a simple blink test on suspect pins.
 
 ---
 
