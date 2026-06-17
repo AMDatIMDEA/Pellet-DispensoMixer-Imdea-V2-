@@ -84,7 +84,7 @@ Each motor has two internal coils. Before connecting the motors, identify the co
 Before inserting the A4988 drivers, the correct pinout has to be configured. From the 4 bridges shown in the image, ONLY THE LEFT ONE should be installed, as it couples SLEEP and RESET. The other 3 are for microstepping, which is not used in this application.
 
 <p align="center">
-  <img src="A4988_pinout.png" alt="Driver pinout" width="800">
+  <img src="A4988_pinout.png" alt="Driver pinout" width="200">
 </p>
 
 Each **A4988 stepper motor driver** is inserted into one of the driver sockets of the Octopus Pro board.
