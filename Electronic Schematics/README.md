@@ -46,7 +46,7 @@ This architecture simplifies the wiring compared with the previous version of th
 
 ### Power Connection
 
-The external power supply is connected to the main power input of the Octopus Pro board.
+The external power supply of 12V is connected to the motor power input of the Octopus Pro board.
 
 | Power Supply    | Octopus Pro Connection |
 | --------------- | ---------------------- |
@@ -62,13 +62,34 @@ Before powering the system, check:
 
 Do not power the board if the polarity or voltage configuration is uncertain.
 
+The logic of the board will be powered by the USB-C connection that will also be used for the serial communication. For this to work, ensure that the bridge squared in red is installed:
 
+<p align="center">
+  <img src="USB-C_powering.png" alt="USB-C powering mode" width="800">
+</p>
+
+
+#### Important note:
+
+The voltage of all 8 drives can be selected by the jumper, If the jumper is inserted on the left, the corresponding driver voltage is MOTOR_POWER, it is Main Power if it is inserted on the right. The MOTOR_POWER port maximum voltage supported is up to 60V, the Main Power port maximum voltage supported is only 28V. The all 8 drivers of this motherboard can be used in any combination MOTOR_POWER or Main Power. In our case, we will connect to MOTOR_POWER where we are supplying the 12V needed by the motors.
+
+<p align="center">
+  <img src="stepper_60V.png" alt="Motor power pinout" width="800">
+</p>
 
 ### Stepper Driver and Stepper Motor Installation
 
 Each motor has two internal coils. Before connecting the motors, identify the coil pairs using a multimeter in continuity mode.
 
+Before inserting the A4988 drivers, the correct pinout has to be configured. From the 4 bridges shown in the image, ONLY THE LEFT ONE should be installed, as it couples SLEEP and RESET. The other 3 are for microstepping, which is not used in this application.
+
+<p align="center">
+  <img src="A4988_pinout.png" alt="Driver pinout" width="800">
+</p>
+
 Each **A4988 stepper motor driver** is inserted into one of the driver sockets of the Octopus Pro board.
+
+
 <p align="center">
   <img src="Electronic%20Schematic.png" alt="Electronic Schematic" width="800">
 </p>
@@ -77,7 +98,10 @@ Important notes:
 * Check the orientation of each A4988 driver before powering the board.
 * Do not insert or remove drivers while the board is powered.
 * Use heatsinks if the drivers operate for long periods or under high current.
-* Adjust the current limit of each driver before continuous operation.
+* Adjust the current limit of each driver before continuous operation:
+  The formula for A4988 drivers is: Imax = Vref/(8*Rs). In our case, Imax = 1.7V and Rs = 0.1ohm, so Vref = 1.37V
+
+
 
 If a motor vibrates but does not rotate, the coil pairs may be incorrectly connected. If the motor rotates in the opposite direction, reverse the motor direction in firmware or swap one coil pair.
 
