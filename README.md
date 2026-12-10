@@ -1,5 +1,7 @@
 # Pellet DispensoMixer V2
 
+[![DOI](https://zenodo.org/badge/github/1270281653.svg)](https://doi.org/10.5281/zenodo.25052923)
+
 Developed at IMDEA Materials Institute.
 
 <p align="center">
